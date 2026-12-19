@@ -1,46 +1,80 @@
-# Excel Practice Portfolio
+# Excel Learning & Project Portfolio
 
-A growing collection of Excel exercises and assignments completed while building practical spreadsheet skills.
+A curated portfolio documenting my progress in Microsoft Excel, from foundational spreadsheet exercises to structured data preparation and analysis.
 
-## Repository Structure
+## Learning Milestone
 
-```text
-01_Practice_Projects/
-├── Text_To_Columns/
-│   └── Text To Column.xlsx
-└── Healthcare_Data_Assignment/
-    └── Assigmnet 03 With PK.xlsx
-```
+I started learning Excel through a **Coursera course** and have now successfully completed the course. Alhamdulillah, completing this final project is an important milestone in my learning journey. The two workbooks below represent the final-project work I completed while applying the Excel concepts and features covered during the course.
 
-## Practice Work
+## Featured Project: Montgomery Fleet & Equipment Inventory
 
-### 1. Text to Columns
-**Workbook:** `Text To Column.xlsx`
+**Dataset:** Montgomery Fleet & Equipment Inventory  
+**Tool:** Microsoft Excel  
+**Project type:** Data cleaning, spreadsheet calculations, and PivotTable analysis
 
-Practice with Excel's **Text to Columns** feature using:
-- Space delimiter to separate full names into first and last names.
-- Hyphen delimiter to split registration numbers into batch, year, and number.
-- Comma delimiter to separate course information into course, duration, and level.
+This project is organised into two complementary workbooks:
 
-### 2. Healthcare Data Assignment
-**Workbook:** `Assigmnet 03 With PK.xlsx`
+### Part 1 — Data Cleaning & Preparation
 
-A small healthcare dataset exercise containing patient identifiers, demographics, disease, doctor, department, city, visit date, and bill amount. It can be used to practise data inspection, cleaning, formatting, and basic calculations.
+**Workbook:** `Montgomery_Fleet_Equipment_Inventory_FA_PART_1_END.xlsx`
 
-## Skills Practised
+The workbook contains the original source data and a cleaned worksheet. The cleaning and preparation work includes:
 
-- Text to Columns and delimiter-based splitting
-- Working with structured tabular data
-- Identifying inconsistent spacing and missing or non-standard values
-- Preparing datasets for further analysis
+- Removing duplicate rows.
+- Using spelling checks to identify and correct text issues.
+- Removing blank rows.
+- Combining the department information that was split across two columns into a single Department field.
+- Standardising equipment-class text where needed.
+- Adjusting column widths and worksheet presentation for readability.
 
-## Notes
+**Workbook structure:**
+- `Raw Data` — original, uncleaned source data.
+- `Montgomery_Fleet_Equipment_Inve` — cleaned and consolidated data.
 
-These files are learning exercises and assignment work, not yet presented as completed end-to-end analytics case studies. More advanced analysis and dashboard projects will be added separately as they are completed.
+### Part 2 — Calculations & PivotTable Analysis
 
-## Tools
+**Workbook:** `Montgomery_Fleet_Equipment_Inventory_FA_PART_2_END.xlsx`
+
+The second workbook builds on the prepared inventory data and demonstrates calculations and summarisation in Excel.
+
+**Calculation practice includes:**
+- SUM
+- AVERAGE
+- COUNT
+- MAX
+- MIN
+
+**PivotTable work includes three PivotTables** using Equipment Count to summarise the inventory from different perspectives, including department-level and equipment-category analysis. The workbook's PivotTable summaries show an overall equipment-count total of **1,582**.
+
+**Workbook structure:**
+- `Raw Data` — source dataset for the analysis.
+- `Montgomery_Fleet_Equipment_Inve` — working dataset and calculation examples.
+- `Pivot Table 1`
+- `Pivot Table 2`
+- `Pivot Table 3`
+
+## Skills Demonstrated
+
+- Data cleaning and preparation
+- Duplicate and blank-row handling
+- Spell checking and text standardisation
+- Structuring and consolidating columns
+- Worksheet formatting and column-width adjustment
+- Basic Excel calculations and aggregation functions
+- PivotTable creation and summarisation
+- Organising source data and analysis in separate worksheets
+
+## Repository Purpose
+
+This repository records my Excel learning journey and showcases practical work completed during and after my Coursera Excel course. Projects are added as I develop my spreadsheet, data-cleaning, analytical, and reporting skills.
+
+## Tools & Technologies
 
 - Microsoft Excel
+- PivotTables
+- Excel formulas and functions
+- Coursera (course learning)
 
 ---
-*This repository is updated as new Excel practice work is completed.*
+
+*Course completed. Final project work documented as part of my ongoing data-analytics portfolio.*
