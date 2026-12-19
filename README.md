@@ -4,12 +4,12 @@ A curated portfolio documenting my progress in Microsoft Excel, from foundationa
 
 ## Learning Milestone
 
-I started learning Excel through a **Coursera course** and have successfully completed the course. The workbooks below represent the final-project work I completed while applying the Excel concepts and features covered during the course.
+I started learning Excel through a **Coursera course** and have successfully completed the course. The workbooks below represent practical applications of the Excel concepts and features covered during the course.
 
 ## Featured Project: Montgomery Fleet & Equipment Inventory
 
 **Tool:** Microsoft Excel  
-**Project type:** Data cleaning, inventory analysis, visualisation, and PivotTable practice  
+**Project type:** Data cleaning, inventory analysis, calculations, PivotTables, charts, and dashboard reporting  
 **Dataset focus:** Montgomery County fleet and equipment inventory
 
 This project is organised into two complementary workbooks.
@@ -31,7 +31,7 @@ This workbook focuses on preparing the source inventory data and presenting an i
 **Workbook structure:**
 - `Raw Data` — original source data, retained separately.
 - `Montgomery_Fleet_Equipment_Inve` — cleaned and consolidated inventory data, formatted as an Excel Table named `tbl_CleanedInventory`.
-- `Cleaning_Summary` — cleaning activity log, summary metrics, department-level analysis, equipment-category analysis, and charts.
+- `Cleaning_Summary` — cleaning activity log, summary metrics, department-level analysis, equipment-category analysis, KPI cards, and charts.
 
 **Inventory analysis and dashboard elements:**
 - KPI cards for total fleet units, department count, equipment-category count, and largest department.
@@ -40,28 +40,35 @@ This workbook focuses on preparing the source inventory data and presenting an i
 - Top five departments by fleet size chart.
 - A cleaning activity log documenting the preparation checks.
 
-**Key figures from the supplied cleaned inventory summary:**
+**Key figures from the cleaned inventory summary:**
 - **531** total fleet units.
 - **13** departments represented.
-- **14** equipment categories represented.
-- **General Services** has the largest fleet in the supplied summary, with **202** units.
+- **15** equipment categories represented.
+- **General Services** has the largest fleet, with **202** units.
 
-The department and category summaries are aggregated views of the inventory data. The dashboard is an introductory analysis and should be refreshed if the underlying cleaned data changes.
+### Part 2 — Calculations, PivotTables & Dashboard
 
-### Part 2 — Calculations & PivotTable Analysis
+**Workbook:** `Montgomery_Fleet_Equipment_Inventory_PART_2_POLISHED.xlsx`
 
-**Workbook:** `Montgomery_Fleet_Equipment_Inventory_FA_PART_2_END.xlsx`
-
-The second workbook builds on the inventory dataset and demonstrates calculations and summarisation in Excel.
+The second workbook extends the inventory analysis through Excel formulas, PivotTables, charts, and a consolidated dashboard.
 
 **Calculation practice includes:**
-- SUM
-- AVERAGE
-- COUNT
-- MAX
-- MIN
+- SUM — **1,582**
+- AVERAGE — **32.28571429**
+- COUNT — **49** numeric records
+- MAX — **379**
+- MIN — **1**
 
-**PivotTable work includes three PivotTables** using equipment counts to summarise the inventory from different perspectives, including department-level and equipment-category analysis.
+**PivotTable analysis includes three PivotTables:**
+- Department-level equipment totals.
+- Department and equipment-class breakdown.
+- Equipment-class totals.
+
+**Dashboard components:**
+- KPI cards showing **1,582 total equipment units**, **12 departments**, and **14 equipment classes**.
+- Department distribution chart.
+- Equipment-class distribution chart.
+- Key analytical insights highlighting the largest department and equipment class.
 
 **Workbook structure:**
 - `Raw Data` — source dataset for the analysis.
@@ -69,6 +76,7 @@ The second workbook builds on the inventory dataset and demonstrates calculation
 - `Pivot Table 1`
 - `Pivot Table 2`
 - `Pivot Table 3`
+- `Dashboard` — KPI cards, charts, and key findings.
 
 ## Skills Demonstrated
 
@@ -81,7 +89,9 @@ The second workbook builds on the inventory dataset and demonstrates calculation
 - Basic Excel calculations and aggregation functions
 - Department and equipment-category analysis
 - PivotTable creation and summarisation
-- Chart creation and KPI presentation
+- Chart creation and formatting
+- KPI cards and dashboard layout
+- Communicating findings through concise analytical insights
 - Organising source data and analysis in separate worksheets
 
 ## Repository Purpose
@@ -95,6 +105,7 @@ This repository records my Excel learning journey and showcases practical work c
 - Excel formulas and functions
 - PivotTables
 - Excel charts
+- Excel dashboards
 - Coursera (course learning)
 
 ---
