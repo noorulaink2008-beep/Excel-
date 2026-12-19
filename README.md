@@ -16,7 +16,7 @@ This project is organised into two complementary workbooks.
 
 ### Part 1 — Data Cleaning, Preparation & Inventory Insights
 
-**Workbook:** `Montgomery_Fleet_Equipment_Inventory_FA_PART_1_END.xlsx`
+**Workbook:** `Montgomery_County_Fleet_Inventory_Part_1_Data_Cleaning.xlsx`
 
 This workbook focuses on preparing the source inventory data and presenting an initial analysis of the cleaned dataset.
 
@@ -48,7 +48,7 @@ This workbook focuses on preparing the source inventory data and presenting an i
 
 ### Part 2 — Calculations, PivotTables & Dashboard
 
-**Workbook:** `Montgomery_Fleet_Equipment_Inventory_PART_2_POLISHED.xlsx`
+**Workbook:** `Montgomery_County_Fleet_Inventory_Part_2_Analysis_Dashboard.xlsx`
 
 The second workbook extends the inventory analysis through Excel formulas, PivotTables, charts, and a consolidated dashboard.
 
