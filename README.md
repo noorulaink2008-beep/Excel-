@@ -1,113 +1,135 @@
-# Excel Learning & Project Portfolio
+# Cafe Sales Performance Dashboard
 
-A curated portfolio documenting my progress in Microsoft Excel, from foundational spreadsheet exercises to structured data preparation, analysis, and reporting.
+An Excel-based sales analytics project that transforms a deliberately messy cafe transaction dataset into a structured analysis workbook with PivotTables, PivotCharts, KPI summaries, and an interactive dashboard.
 
-## Learning Milestone
+## Project Overview
 
-I started learning Excel through a **Coursera course** and have successfully completed the course. The workbooks below represent practical applications of the Excel concepts and features covered during the course.
+This project explores cafe sales activity across 10,000 source transaction records. The analysis focuses on revenue, product performance, payment methods, order patterns, and estimated profitability.
 
-## Featured Project: Montgomery Fleet & Equipment Inventory
+**Main workbook:** [Cafe_Sales_Dashboard_Final.xlsx](Cafe_Sales_Dashboard_Final.xlsx)
 
-**Tool:** Microsoft Excel  
-**Project type:** Data cleaning, inventory analysis, calculations, PivotTables, charts, and dashboard reporting  
-**Dataset focus:** Montgomery County fleet and equipment inventory
+## Dataset
 
-This project is organised into two complementary workbooks.
+- **Source:** [Cafe Sales — Dirty Data for Cleaning Training (Kaggle)](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training)
+- **Original records:** 10,000
+- **Working cleaned records:** 9,659
+- **Original fields:** Transaction ID, Item, Quantity, Price Per Unit, Total Spent, Payment Method, Location, and Transaction Date.
+- **Period represented:** 2023
 
-### Part 1 — Data Cleaning, Preparation & Inventory Insights
+The source data includes missing values and placeholder entries such as `UNKNOWN` and `ERROR`. Unrecoverable values are not treated as confirmed facts.
 
-**Workbook:** `Montgomery_County_Fleet_Inventory_Part_1_Data_Cleaning.xlsx`
+## Workbook Structure
 
-This workbook focuses on preparing the source inventory data and presenting an initial analysis of the cleaned dataset.
+| Worksheet | Purpose |
+|---|---|
+| **Raw Data** | Original source transactions retained for reference. |
+| **Cleaned_cafe_sales** | Prepared transaction data with additional analytical fields. |
+| **Lookup** | Item-to-category and item-to-cost reference table. |
+| **Pivot Sheet** | PivotTable summaries and supporting PivotCharts. |
+| **Dashboard** | KPI cards, eight charts, slicers, and a date timeline. |
+| **Summary** | Project methodology, calculated fields, findings, and recommendations. |
 
-**Data preparation work includes:**
-- Reviewing duplicate records and handling data-quality issues.
-- Checking and removing blank rows.
-- Consolidating department information that was split across two columns into a single Department field.
-- Standardising equipment-class text where needed.
-- Reviewing spelling and text consistency.
-- Formatting the source and cleaned worksheets for readability.
+## Data Preparation and Analysis
 
-**Workbook structure:**
-- `Raw Data` — original source data, retained separately.
-- `Montgomery_Fleet_Equipment_Inve` — cleaned and consolidated inventory data, formatted as an Excel Table named `tbl_CleanedInventory`.
-- `Cleaning_Summary` — cleaning activity log, summary metrics, department-level analysis, equipment-category analysis, KPI cards, and charts.
+The project workflow includes data review and cleaning in Excel/Power Query, followed by analytical calculations and summaries.
 
-**Inventory analysis and dashboard elements:**
-- KPI cards for total fleet units, department count, equipment-category count, and largest department.
-- Department-wise fleet distribution chart.
-- Fleet distribution by equipment category chart.
-- Top five departments by fleet size chart.
-- A cleaning activity log documenting the preparation checks.
+Key preparation activities:
+- Review missing, unknown, and invalid source values.
+- Standardise categorical fields where possible.
+- Check data types and date formatting.
+- Retain the original source sheet for traceability.
+- Prepare the working dataset for PivotTable analysis.
 
-**Key figures from the cleaned inventory summary:**
-- **531** total fleet units.
-- **13** departments represented.
-- **15** equipment categories represented.
-- **General Services** has the largest fleet, with **202** units.
+### Calculated Fields
 
-### Part 2 — Calculations, PivotTables & Dashboard
+| Field | Method |
+|---|---|
+| Category | `XLOOKUP` against the Lookup sheet |
+| Cost_Price | `VLOOKUP` against the Lookup sheet |
+| Profit | `Total_Spent - (Quantity × Cost_Price)` |
+| Profit_Margin_% | Profit divided by Total_Spent, with error handling |
+| Order_Size | Quantity-based Small, Medium, and Bulk groups |
+| Days of Week | Weekday extracted from Transaction Date |
 
-**Workbook:** `Montgomery_County_Fleet_Inventory_Part_2_Analysis_Dashboard.xlsx`
+## Dashboard Highlights
 
-The second workbook extends the inventory analysis through Excel formulas, PivotTables, charts, and a consolidated dashboard.
+The Dashboard sheet contains seven KPI cards:
 
-**Calculation practice includes:**
-- SUM — **1,582**
-- AVERAGE — **32.28571429**
-- COUNT — **49** numeric records
-- MAX — **379**
-- MIN — **1**
+| KPI | Workbook value |
+|---|---:|
+| Total Revenue | $84,579 |
+| Total Transactions | 9,659 |
+| Average Order Value | $8.76 |
+| Total Profit | $48,663.40 |
+| Best Selling Item | Coffee — 3,425 units |
+| Highest Revenue Item | Salad — $15,832 |
+| Highest Profit Item | Smoothie — $8,169.70 |
 
-**PivotTable analysis includes three PivotTables:**
-- Department-level equipment totals.
-- Department and equipment-class breakdown.
-- Equipment-class totals.
+### Visual Analysis
 
-**Dashboard components:**
-- KPI cards showing **1,582 total equipment units**, **12 departments**, and **14 equipment classes**.
-- Department distribution chart.
-- Equipment-class distribution chart.
-- Key analytical insights highlighting the largest department and equipment class.
+The dashboard includes eight charts covering:
+- Revenue by item
+- Revenue by payment method
+- Revenue by location
+- Monthly revenue trend
+- Revenue by category
+- Profit by item
+- Order-size distribution
+- Revenue by weekday
 
-**Workbook structure:**
-- `Raw Data` — source dataset for the analysis.
-- `Montgomery_Fleet_Equipment_Inve` — working dataset and calculation examples.
-- `Pivot Table 1`
-- `Pivot Table 2`
-- `Pivot Table 3`
-- `Dashboard` — KPI cards, charts, and key findings.
+### Interactive Controls
 
-## Skills Demonstrated
+The workbook contains four slicers:
+- Payment Method
+- Location
+- Total Spent
+- Transaction Date (Month)
 
-- Data cleaning and preparation
-- Duplicate and blank-row review
-- Spell checking and text standardisation
-- Structuring and consolidating columns
-- Excel Tables and structured data
-- Worksheet formatting and presentation
-- Basic Excel calculations and aggregation functions
-- Department and equipment-category analysis
-- PivotTable creation and summarisation
-- Chart creation and formatting
-- KPI cards and dashboard layout
-- Communicating findings through concise analytical insights
-- Organising source data and analysis in separate worksheets
+It also includes a Transaction Date timeline.
 
-## Repository Purpose
+**Important:** The PivotCharts are connected to the PivotTable filters. The KPI cards are not all connected to those filters: some are calculated from the full dataset and some are fixed displayed values. Therefore, the KPI cards should not be assumed to recalculate with every slicer selection.
 
-This repository records my Excel learning journey and showcases practical work completed during and after my Coursera Excel course. Projects are added as I continue developing my spreadsheet, data-cleaning, analytical, and reporting skills.
+## Data Quality Notes and Limitations
 
-## Tools & Technologies
+The following checks were identified during a technical review of the workbook:
+
+- The cleaned worksheet contains **438 blank transaction dates**.
+- The current weekday formula applies `TEXT(date,"dddd")` without first checking for a blank date. The cached results classify those blank dates as **Saturday**, so the weekday chart is not reliable until this is corrected.
+- **310 records** have a Total_Spent value that differs from Quantity multiplied by Price Per Unit. These records should be investigated against the source data before treating the fields as reconciled.
+- The cleaned data still contains unresolved categories such as `Unknown` and `N/A`, as well as zero unit-price values.
+- Some calculated profit values are negative. These should be reviewed as potential pricing, cost, or source-data exceptions rather than automatically treated as formula errors.
+
+These limitations are documented to make the analysis transparent and avoid overstating the reliability of the findings.
+
+## Tools and Excel Techniques
 
 - Microsoft Excel
-- Excel Tables
-- Excel formulas and functions
-- PivotTables
-- Excel charts
-- Excel dashboards
-- Coursera (course learning)
+- Power Query
+- XLOOKUP and VLOOKUP
+- IF and IFERROR
+- Excel date and text functions
+- Calculated columns
+- PivotTables and PivotCharts
+- Slicers and Timeline
+- Conditional Formatting
+- KPI and dashboard design
 
----
+## How to Explore the Workbook
 
-*Course completed. Project work documented as part of my ongoing data-analytics portfolio.*
+1. Open `Cafe_Sales_Dashboard_Final.xlsx` in Microsoft Excel desktop for the best compatibility with PivotTables, slicers, and the timeline.
+2. Start with the **Dashboard** sheet for the visual overview.
+3. Use the slicers and timeline to filter the PivotChart analysis.
+4. Open **Pivot Sheet** to inspect the underlying summaries.
+5. Review **Cleaned_cafe_sales**, **Lookup**, and **Summary** to understand the calculations and methodology.
+
+## Repository Contents
+
+```
+Cafe-Sales-Dashboard/
+├── Cafe_Sales_Dashboard_Final.xlsx
+└── README.md
+```
+
+## Dataset Attribution
+
+The source dataset is available on [Kaggle — Cafe Sales: Dirty Data for Cleaning Training](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training). Refer to the dataset page for its licensing and usage terms.
