@@ -1,6 +1,6 @@
 # Cafe Sales Performance Dashboard
 
-An Excel-based sales analytics project that transforms a deliberately messy cafe transaction dataset into a structured analysis workbook with PivotTables, PivotCharts, KPI summaries, and an interactive dashboard.
+An Excel-based sales analytics project that transforms a messy cafe transaction dataset into a structured analysis workbook with data preparation, PivotTables, PivotCharts, KPI summaries, and a dashboard.
 
 ## Project Overview
 
@@ -26,7 +26,7 @@ The source data includes missing values and placeholder entries such as `UNKNOWN
 | **Cleaned_cafe_sales** | Prepared transaction data with additional analytical fields. |
 | **Lookup** | Item-to-category and item-to-cost reference table. |
 | **Pivot Sheet** | PivotTable summaries and supporting PivotCharts. |
-| **Dashboard** | KPI cards, eight charts, slicers, and a date timeline. |
+| **Dashboard** | Seven KPI cards, eight charts, slicers, and a date timeline. |
 | **Summary** | Project methodology, calculated fields, findings, and recommendations. |
 
 ## Data Preparation and Analysis
@@ -49,7 +49,7 @@ Key preparation activities:
 | Profit | `Total_Spent - (Quantity × Cost_Price)` |
 | Profit_Margin_% | Profit divided by Total_Spent, with error handling |
 | Order_Size | Quantity-based Small, Medium, and Bulk groups |
-| Days of Week | Weekday extracted from Transaction Date |
+| Days of Week | Weekday extracted from Transaction Date; blank dates are explicitly labelled `Unknown`. |
 
 ## Dashboard Highlights
 
@@ -77,7 +77,7 @@ The dashboard includes eight charts covering:
 - Order-size distribution
 - Revenue by weekday
 
-### Interactive Controls
+### Interactive Controls and KPI Behaviour
 
 The workbook contains four slicers:
 - Payment Method
@@ -87,17 +87,28 @@ The workbook contains four slicers:
 
 It also includes a Transaction Date timeline.
 
-**Important:** The PivotCharts are connected to the PivotTable filters. The KPI cards are not all connected to those filters: some are calculated from the full dataset and some are fixed displayed values. Therefore, the KPI cards should not be assumed to recalculate with every slicer selection.
+The slicers and timeline are intended to filter the connected PivotTable/PivotChart analysis. During final review, worksheet protection was found to be enabled and was removed to allow dashboard objects to be selected during troubleshooting.
 
-## Data Quality Notes and Limitations
+**KPI limitation:** The seven KPI cards are not all driven by slicer-responsive PivotTable calculations. Some values are based on full-dataset calculations and some are manually displayed. Therefore, KPI values should be interpreted as overall workbook summaries and should not be assumed to change with every slicer selection.
 
-The following checks were identified during a technical review of the workbook:
+## Validation and Final Review Updates
 
-- The cleaned worksheet contains **438 blank transaction dates**.
-- The current weekday formula applies `TEXT(date,"dddd")` without first checking for a blank date. The cached results classify those blank dates as **Saturday**, so the weekday chart is not reliable until this is corrected.
-- **310 records** have a Total_Spent value that differs from Quantity multiplied by Price Per Unit. These records should be investigated against the source data before treating the fields as reconciled.
-- The cleaned data still contains unresolved categories such as `Unknown` and `N/A`, as well as zero unit-price values.
+The following checks and corrections were made during the final review:
+
+- **Blank-date weekday handling:** The weekday formula was updated to check for a blank Transaction Date first and return `Unknown`, rather than assigning a weekday to a blank date. The formula used is:
+  ```excel
+  =IF([@[Transaction Date]]="","Unknown",TEXT([@[Transaction Date]],"dddd"))
+  ```
+- **Amount validation check:** A temporary `Amount_Check` helper column was used to compare `Total_Spent` with `Quantity × Price Per Unit`, while flagging rows with missing values in the checked fields.
+- **Validation results:** 8,436 rows were marked `Match`, 954 were marked `Check Missing`, and 269 were marked `Review` (9,659 rows in total).
+- These labels are validation flags, not proof that every flagged row is erroneous. The 269 `Review` rows were not automatically overwritten because differences may require source-level investigation or business context.
+- The original source data and main cleaned transaction values were not changed solely to force the validation check to match.
+
+### Remaining Data Considerations
+
+- Some cleaned records contain unresolved values such as `Unknown` or `N/A`, and zero unit-price values may require interpretation.
 - Some calculated profit values are negative. These should be reviewed as potential pricing, cost, or source-data exceptions rather than automatically treated as formula errors.
+- The amount validation flags should be investigated before any values are changed. The workbook does not assume that every difference is an error.
 
 These limitations are documented to make the analysis transparent and avoid overstating the reliability of the findings.
 
@@ -108,11 +119,12 @@ These limitations are documented to make the analysis transparent and avoid over
 - XLOOKUP and VLOOKUP
 - IF and IFERROR
 - Excel date and text functions
-- Calculated columns
+- Calculated columns and data validation checks
 - PivotTables and PivotCharts
 - Slicers and Timeline
 - Conditional Formatting
 - KPI and dashboard design
+- Worksheet protection and object-selection review
 
 ## How to Explore the Workbook
 
